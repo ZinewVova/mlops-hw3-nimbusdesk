@@ -1,0 +1,467 @@
+{
+  "timestamp_utc": "2026-12-12T14:30:27.905181+00:00",
+  "method": "public retrieval with scripted history; development calibration",
+  "chat_model": "deepseek-v4.1-flash-1017",
+  "index_id": "https://openai.bothub.chat/v1|qwen3-embedding-8b",
+  "embedding_usage": {
+    "prompt_tokens": 293,
+    "total_tokens": 293,
+    "cost": 2.93e-06,
+    "is_byok": false,
+    "cost_details": {
+      "upstream_inference_cost": 2.93e-06,
+      "upstream_inference_prompt_cost": 2.93e-06,
+      "upstream_inference_completions_cost": 0
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "steps": 3,
+      "hit_at_1": 1,
+      "hit_at_5": 3,
+      "mrr_at_5": 0.5833333333333334
+    },
+    "candidate": {
+      "steps": 3,
+      "hit_at_1": 3,
+      "hit_at_5": 3,
+      "mrr_at_5": 1.0
+    }
+  },
+  "probes": [
+    {
+      "case": "own-09",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Сколько хранятся удалённые файлы на Team?"
+        },
+        {
+          "role": "assistant",
+          "content": "30 дней"
+        },
+        {
+          "role": "user",
+          "content": "А на Business?"
+        }
+      ],
+      "expected": [
+        "deleted_retention"
+      ],
+      "inputs": {
+        "baseline": "А на Business?",
+        "candidate": "Сколько хранятся удалённые файлы на тарифе Business"
+      },
+      "rewrite_usage": {
+        "prompt_tokens": 365,
+        "completion_tokens": 54,
+        "total_tokens": 419,
+        "cost": 8.714999999999999e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 8.714999999999999e-05,
+          "upstream_inference_prompt_cost": 5.475e-05,
+          "upstream_inference_completions_cost": 3.2399999999999995e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "results": {
+        "baseline": {
+          "top_5": [
+            {
+              "id": "api_limits",
+              "version": 2,
+              "score": 0.6107236874968375
+            },
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.6062296483750887
+            },
+            {
+              "id": "storage_quota",
+              "version": 1,
+              "score": 0.5921225571267652
+            },
+            {
+              "id": "sso",
+              "version": 1,
+              "score": 0.5852427235392136
+            },
+            {
+              "id": "upload_limits",
+              "version": 2,
+              "score": 0.557823405784812
+            }
+          ],
+          "first_expected_rank": 2
+        },
+        "candidate": {
+          "top_5": [
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.7773890497386269
+            },
+            {
+              "id": "upload_limits",
+              "version": 2,
+              "score": 0.7254363684287042
+            },
+            {
+              "id": "version_history",
+              "version": 1,
+              "score": 0.7015291327731189
+            },
+            {
+              "id": "storage_quota",
+              "version": 1,
+              "score": 0.6996681155159998
+            },
+            {
+              "id": "public_links",
+              "version": 2,
+              "score": 0.654823389754701
+            }
+          ],
+          "first_expected_rank": 1
+        }
+      }
+    },
+    {
+      "case": "own-10",
+      "messages": [
+        {
+          "role": "user",
+          "content": "На Team поместится файл размером 800 МиБ?"
+        },
+        {
+          "role": "assistant",
+          "content": "800 МиБ укладываются"
+        },
+        {
+          "role": "user",
+          "content": "А если 1100?"
+        }
+      ],
+      "expected": [
+        "upload_limits"
+      ],
+      "inputs": {
+        "baseline": "А если 1100?",
+        "candidate": "максимальный размер файла при загрузке в Team"
+      },
+      "rewrite_usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 51,
+        "total_tokens": 422,
+        "cost": 8.625e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 8.625e-05,
+          "upstream_inference_prompt_cost": 5.5650000000000004e-05,
+          "upstream_inference_completions_cost": 3.059999999999999e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "results": {
+        "baseline": {
+          "top_5": [
+            {
+              "id": "api_limits",
+              "version": 2,
+              "score": 0.5777382506291107
+            },
+            {
+              "id": "support_priority",
+              "version": 2,
+              "score": 0.5687349367968405
+            },
+            {
+              "id": "plan_changes",
+              "version": 1,
+              "score": 0.5361117652714257
+            },
+            {
+              "id": "upload_limits",
+              "version": 2,
+              "score": 0.5166267385253127
+            },
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.5133008877630294
+            }
+          ],
+          "first_expected_rank": 4
+        },
+        "candidate": {
+          "top_5": [
+            {
+              "id": "upload_limits",
+              "version": 2,
+              "score": 0.7951089143753278
+            },
+            {
+              "id": "storage_quota",
+              "version": 1,
+              "score": 0.6488859266706852
+            },
+            {
+              "id": "version_history",
+              "version": 1,
+              "score": 0.6028541326522998
+            },
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.5641993467451321
+            },
+            {
+              "id": "api_limits",
+              "version": 2,
+              "score": 0.5583533853365169
+            }
+          ],
+          "first_expected_rank": 1
+        }
+      }
+    },
+    {
+      "case": "own-11",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Сколько дней файлы лежат в корзине на Team?"
+        },
+        {
+          "role": "assistant",
+          "content": "30 дней"
+        },
+        {
+          "role": "user",
+          "content": "Теперь про историю версий: сколько версий у Business?"
+        }
+      ],
+      "expected": [
+        "version_history"
+      ],
+      "inputs": {
+        "baseline": "Теперь про историю версий: сколько версий у Business?",
+        "candidate": "Сколько версий файла хранится в истории версий на тарифе Business?"
+      },
+      "rewrite_usage": {
+        "prompt_tokens": 376,
+        "completion_tokens": 57,
+        "total_tokens": 433,
+        "cost": 5.2968e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 5.2968e-05,
+          "upstream_inference_prompt_cost": 1.8768e-05,
+          "upstream_inference_completions_cost": 3.42e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "results": {
+        "baseline": {
+          "top_5": [
+            {
+              "id": "version_history",
+              "version": 1,
+              "score": 0.763840030479532
+            },
+            {
+              "id": "api_limits",
+              "version": 2,
+              "score": 0.6013902784224934
+            },
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.581780990705055
+            },
+            {
+              "id": "storage_quota",
+              "version": 1,
+              "score": 0.578208776160982
+            },
+            {
+              "id": "upload_limits",
+              "version": 2,
+              "score": 0.5503139047880056
+            }
+          ],
+          "first_expected_rank": 1
+        },
+        "candidate": {
+          "top_5": [
+            {
+              "id": "version_history",
+              "version": 1,
+              "score": 0.8069053522461749
+            },
+            {
+              "id": "upload_limits",
+              "version": 2,
+              "score": 0.6620829508206134
+            },
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.6504278628743208
+            },
+            {
+              "id": "storage_quota",
+              "version": 1,
+              "score": 0.6399777579347612
+            },
+            {
+              "id": "api_limits",
+              "version": 2,
+              "score": 0.6154759205523922
+            }
+          ],
+          "first_expected_rank": 1
+        }
+      }
+    },
+    {
+      "case": "own-12",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Сколько дней файлы лежат в корзине на Team?"
+        },
+        {
+          "role": "assistant",
+          "content": "30 дней"
+        },
+        {
+          "role": "user",
+          "content": "А в какое время суток система очищает эту корзину?"
+        }
+      ],
+      "expected": [],
+      "inputs": {
+        "baseline": "А в какое время суток система очищает эту корзину?",
+        "candidate": "В какое время суток система очищает корзину Team — расписание автоматической очистки"
+      },
+      "rewrite_usage": {
+        "prompt_tokens": 377,
+        "completion_tokens": 59,
+        "total_tokens": 436,
+        "cost": 5.4318000000000004e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 5.4318000000000004e-05,
+          "upstream_inference_prompt_cost": 1.8918e-05,
+          "upstream_inference_completions_cost": 3.54e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "results": {
+        "baseline": {
+          "top_5": [
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.7327799442399485
+            },
+            {
+              "id": "support_priority",
+              "version": 2,
+              "score": 0.5460506458041593
+            },
+            {
+              "id": "billing",
+              "version": 1,
+              "score": 0.5453837514156794
+            },
+            {
+              "id": "api_limits",
+              "version": 2,
+              "score": 0.5350552797319938
+            },
+            {
+              "id": "export_data",
+              "version": 1,
+              "score": 0.5231416115086142
+            }
+          ],
+          "first_expected_rank": null
+        },
+        "candidate": {
+          "top_5": [
+            {
+              "id": "deleted_retention",
+              "version": 2,
+              "score": 0.7080832249573609
+            },
+            {
+              "id": "api_limits",
+              "version": 2,
+              "score": 0.5678338327609191
+            },
+            {
+              "id": "billing",
+              "version": 1,
+              "score": 0.5018478772725616
+            },
+            {
+              "id": "support_priority",
+              "version": 2,
+              "score": 0.5001958011414694
+            },
+            {
+              "id": "export_data",
+              "version": 1,
+              "score": 0.49463922104890723
+            }
+          ],
+          "first_expected_rank": null
+        }
+      }
+    }
+  ]
+}

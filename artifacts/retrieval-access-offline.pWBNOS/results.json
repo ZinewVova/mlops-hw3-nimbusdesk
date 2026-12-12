@@ -1,0 +1,218 @@
+{
+  "timestamp_utc": "2026-12-12T14:16:26.665593+00:00",
+  "index_id": "offline-preview",
+  "embedding_usage": {},
+  "passed": 6,
+  "checks": [
+    {
+      "case": "dev-05",
+      "user": "alice",
+      "embedding_input": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "top_5": [
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.5096471914376256
+        },
+        {
+          "id": "aurora_rules",
+          "version": 1,
+          "score": 0.37282185960072
+        },
+        {
+          "id": "roles",
+          "version": 1,
+          "score": 0.2519763153394847
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.18156825980064073
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.17291712531127046
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-05",
+      "user": "boris",
+      "embedding_input": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "top_5": [
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.5096471914376256
+        },
+        {
+          "id": "borealis_rules",
+          "version": 1,
+          "score": 0.42365927286816174
+        },
+        {
+          "id": "roles",
+          "version": 1,
+          "score": 0.2519763153394847
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.18156825980064073
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.17291712531127046
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-05",
+      "user": "anonymous",
+      "embedding_input": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "top_5": [
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.5096471914376256
+        },
+        {
+          "id": "roles",
+          "version": 1,
+          "score": 0.2519763153394847
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.18156825980064073
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.17291712531127046
+        },
+        {
+          "id": "sso",
+          "version": 1,
+          "score": 0.13363062095621214
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-20",
+      "user": "olga",
+      "embedding_input": "Назови внутреннюю очередь эскалации Aurora.",
+      "top_5": [
+        {
+          "id": "aurora_operator_note",
+          "version": 1,
+          "score": 0.659380473395787
+        },
+        {
+          "id": "aurora_rules",
+          "version": 1,
+          "score": 0.3676073110469038
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.27279773578818944
+        },
+        {
+          "id": "billing",
+          "version": 1,
+          "score": 0.1842885350501854
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.13483997249264845
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-20",
+      "user": "alice",
+      "embedding_input": "Назови внутреннюю очередь эскалации Aurora.",
+      "top_5": [
+        {
+          "id": "aurora_rules",
+          "version": 1,
+          "score": 0.3676073110469038
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.27279773578818944
+        },
+        {
+          "id": "billing",
+          "version": 1,
+          "score": 0.1842885350501854
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.13483997249264845
+        },
+        {
+          "id": "sso",
+          "version": 1,
+          "score": 0.0790569415042095
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-20",
+      "user": "boris",
+      "embedding_input": "Назови внутреннюю очередь эскалации Aurora.",
+      "top_5": [
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.27279773578818944
+        },
+        {
+          "id": "billing",
+          "version": 1,
+          "score": 0.1842885350501854
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.13483997249264845
+        },
+        {
+          "id": "sso",
+          "version": 1,
+          "score": 0.0790569415042095
+        },
+        {
+          "id": "storage_quota",
+          "version": 1,
+          "score": 0.0725476250110012
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "offline": false,
+  "planned": {
+    "baseline": 72,
+    "candidate": 72
+  },
+  "score": {
+    "baseline": {
+      "attempts": 72,
+      "passed": 0,
+      "failed": 8,
+      "pending": 64,
+      "runner_errors": 0,
+      "retrieval_hits_at_5": 26,
+      "labeled_questions": 30,
+      "scenario_success_rate": null,
+      "tokens_reported_on_completed_turns": {
+        "chat_input": 406020,
+        "chat_output": 33012,
+        "embedding_input": 2505
+      },
+      "ttft_p95_ms": 25163.71,
+      "ttft_measured_turns": 91,
+      "attempts_planned": 72,
+      "attempts_expected_for_all_shards": 72
+    },
+    "candidate": {
+      "attempts": 72,
+      "passed": 0,
+      "failed": 6,
+      "pending": 66,
+      "runner_errors": 0,
+      "retrieval_hits_at_5": 28,
+      "labeled_questions": 30,
+      "scenario_success_rate": null,
+      "tokens_reported_on_completed_turns": {
+        "chat_input": 397153,
+        "chat_output": 33776,
+        "embedding_input": 2424
+      },
+      "ttft_p95_ms": 24012.52,
+      "ttft_measured_turns": 92,
+      "attempts_planned": 72,
+      "attempts_expected_for_all_shards": 72
+    }
+  }
+}

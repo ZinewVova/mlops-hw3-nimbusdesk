@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-12-12T14:53:26.329505+00:00",
+  "results": [
+    {
+      "scenario": "get_account",
+      "model_mode": "scripted",
+      "checks": [
+        {
+          "user": "alice",
+          "plan_from_domain": "Team",
+          "answer": "Текущий тариф: Team.",
+          "request_id": "15ca7863-86df-4d51-b2a8-caf12d53ced1"
+        },
+        {
+          "user": "boris",
+          "plan_from_domain": "Business",
+          "answer": "Текущий тариф: Business.",
+          "request_id": "785a20bb-d7c6-43df-854b-6d6b2c415204"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "ticket_confirmation_replay",
+      "model_mode": "scripted",
+      "passed": true,
+      "proposal_id": "75488f7b-c2db-49ff-b642-714e41126cda",
+      "foreign_confirmation_http_status": 404,
+      "first_confirmation_http_status": 502,
+      "replay_http_status": 200,
+      "ticket_id": "T-75488f7bc2db49ffb642714e41126cda",
+      "tickets_created": 1,
+      "domain_restarted_before_replay": true
+    }
+  ]
+}

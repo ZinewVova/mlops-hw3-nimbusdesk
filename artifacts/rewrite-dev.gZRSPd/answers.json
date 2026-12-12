@@ -1,0 +1,238 @@
+{
+  "timestamp_utc": "2026-12-12T14:31:52.298479+00:00",
+  "model": "deepseek-v4.1-flash-1017",
+  "attempts": [
+    {
+      "case": "own-09",
+      "config": "baseline",
+      "answer": "90 дней — по документу `deleted_retention`, версия 2.",
+      "elapsed_ms": 3297.143252000751,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 19,
+        "total_tokens": 581,
+        "cost": 9.570000000000001e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 9.570000000000001e-05,
+          "upstream_inference_prompt_cost": 8.43e-05,
+          "upstream_inference_completions_cost": 1.1400000000000006e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "own-09",
+      "config": "candidate",
+      "answer": "На Business удалённые файлы хранятся **90 дней** (источник: `deleted_retention`, версия 2). После истечения этого срока восстановление средствами NimbusDesk недоступно; ручная окончательная очистка корзины лишает возможности восстановления раньше срока.",
+      "elapsed_ms": 3785.5421690001094,
+      "usage": {
+        "prompt_tokens": 552,
+        "completion_tokens": 72,
+        "total_tokens": 624,
+        "cost": 0.000126,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000126,
+          "upstream_inference_prompt_cost": 8.280000000000001e-05,
+          "upstream_inference_completions_cost": 4.32e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "own-10",
+      "config": "baseline",
+      "answer": "Да, 1100 МиБ на Team тоже поместятся: лимит размера одного файла для Team — 1024 МиБ, но граница включается, а 1100 МиБ больше 1024 МиБ, так что по лимиту размера файла — нет, не поместится. Уточню: в источнике upload_limits (версия 2) указано, что максимум для Team — 1024 МиБ и граница включается; 1100 МиБ превышает это значение. Файл сверх лимита нельзя загрузить повторными попытками — нужно уменьшить размер или изменить тариф. При этом суммарная квота хранилища проверяется отдельно, и в источниках нет данных о вашей текущей квоте.",
+      "elapsed_ms": 4105.101127001035,
+      "usage": {
+        "prompt_tokens": 618,
+        "completion_tokens": 173,
+        "total_tokens": 791,
+        "cost": 0.0001965,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001965,
+          "upstream_inference_prompt_cost": 9.27e-05,
+          "upstream_inference_completions_cost": 0.00010379999999999999
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "own-10",
+      "config": "candidate",
+      "answer": "Нет. По источнику `upload_limits` (версия 2) максимальный размер одного файла на тарифе Team — 1024 МиБ, граница включается. 1100 МиБ больше этого лимита, поэтому такой файл загрузить нельзя: потребуется уменьшить размер или сменить тариф. Повторные попытки загрузки сверх лимита не помогут.\n\nОтдельно учтите: по `storage_quota` (версия 1) суммарная квота Team — 500 ГиБ, и она проверяется независимо от размера отдельного файла.",
+      "elapsed_ms": 3022.206001000086,
+      "usage": {
+        "prompt_tokens": 576,
+        "completion_tokens": 136,
+        "total_tokens": 712,
+        "cost": 0.000168,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000168,
+          "upstream_inference_prompt_cost": 8.64e-05,
+          "upstream_inference_completions_cost": 8.16e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "own-11",
+      "config": "baseline",
+      "answer": "У Business — 100 последних версий одного файла (источник: `version_history`, версия 1).",
+      "elapsed_ms": 2144.2491260004317,
+      "usage": {
+        "prompt_tokens": 581,
+        "completion_tokens": 26,
+        "total_tokens": 607,
+        "cost": 0.00010275,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00010275,
+          "upstream_inference_prompt_cost": 8.714999999999999e-05,
+          "upstream_inference_completions_cost": 1.5600000000000003e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "own-11",
+      "config": "candidate",
+      "answer": "У Business — 100 последних версий одного файла (источник: `version_history`, версия 1).",
+      "elapsed_ms": 2412.3974180001824,
+      "usage": {
+        "prompt_tokens": 581,
+        "completion_tokens": 26,
+        "total_tokens": 607,
+        "cost": 0.00010275,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00010275,
+          "upstream_inference_prompt_cost": 8.714999999999999e-05,
+          "upstream_inference_completions_cost": 1.5600000000000003e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "own-12",
+      "config": "baseline",
+      "answer": "В приведённых источниках нет информации о том, в какое время суток система очищает корзину. Документ `deleted_retention` (версия 2) указывает только сроки хранения (Team — 30 дней) и то, что после истечения срока восстановление недоступно, но время суток очистки не описано.",
+      "elapsed_ms": 2643.8983759999246,
+      "usage": {
+        "prompt_tokens": 592,
+        "completion_tokens": 81,
+        "total_tokens": 673,
+        "cost": 0.0001374,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001374,
+          "upstream_inference_prompt_cost": 8.880000000000002e-05,
+          "upstream_inference_completions_cost": 4.86e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "own-12",
+      "config": "candidate",
+      "answer": "В приведённых источниках нет информации о времени суток, когда система очищает корзину. Документ `deleted_retention` (версия 2) указывает только сроки хранения (Team — 30 дней) и что ручная окончательная очистка удаляет возможность восстановления раньше срока, но не время автоматической очистки.",
+      "elapsed_ms": 2427.904084999682,
+      "usage": {
+        "prompt_tokens": 592,
+        "completion_tokens": 80,
+        "total_tokens": 672,
+        "cost": 0.00013680000000000002,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00013680000000000002,
+          "upstream_inference_prompt_cost": 8.880000000000002e-05,
+          "upstream_inference_completions_cost": 4.8e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ]
+}

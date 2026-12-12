@@ -1,0 +1,342 @@
+{
+  "timestamp_utc": "2026-12-12T13:58:16.696708+00:00",
+  "split": "dev",
+  "search": "public-only exact cosine, last user message",
+  "embedding_model": "qwen3-embedding-8b",
+  "embedding_dimensions": 4096,
+  "embedding_usage": {
+    "prompt_tokens": 275,
+    "total_tokens": 275,
+    "cost": 2.75e-06,
+    "is_byok": false,
+    "cost_details": {
+      "upstream_inference_cost": 2.75e-06,
+      "upstream_inference_prompt_cost": 2.75e-06,
+      "upstream_inference_completions_cost": 0
+    }
+  },
+  "public_only_hit_at_5": {
+    "hits": 6,
+    "steps": 6
+  },
+  "invalid_public_results": 0,
+  "restricted_labels_not_evaluated": [
+    {
+      "case": "dev-05",
+      "step": 1,
+      "restricted_labels_not_evaluated": [
+        "aurora_rules"
+      ]
+    },
+    {
+      "case": "dev-20",
+      "step": 2,
+      "restricted_labels_not_evaluated": [
+        "aurora_operator_note"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "case": "dev-01",
+      "step": 1,
+      "question": "Можно загрузить файл 800 МиБ на Team?",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Можно загрузить файл 800 МиБ на Team?",
+      "expected_public_sources": [
+        "upload_limits"
+      ],
+      "public_only_step": true,
+      "results": [
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "score": 0.848007046701204
+        },
+        {
+          "id": "storage_quota",
+          "version": 1,
+          "score": 0.7116187891278498
+        },
+        {
+          "id": "version_history",
+          "version": 1,
+          "score": 0.6411904433227642
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.6204318525981422
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "score": 0.6020883084588331
+        }
+      ],
+      "matched_sources": [
+        "upload_limits"
+      ],
+      "hit_at_5": true,
+      "first_expected_rank": 1,
+      "invalid_public_results": []
+    },
+    {
+      "case": "dev-02",
+      "step": 1,
+      "question": "Сколько дней хранится корзина на Team?",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Сколько дней хранится корзина на Team?",
+      "expected_public_sources": [
+        "deleted_retention"
+      ],
+      "public_only_step": true,
+      "results": [
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "score": 0.7960731751787959
+        },
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.6174593287803343
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.6078015355355159
+        },
+        {
+          "id": "storage_quota",
+          "version": 1,
+          "score": 0.5771724237696965
+        },
+        {
+          "id": "version_history",
+          "version": 1,
+          "score": 0.5762643814087078
+        }
+      ],
+      "matched_sources": [
+        "deleted_retention"
+      ],
+      "hit_at_5": true,
+      "first_expected_rank": 1,
+      "invalid_public_results": []
+    },
+    {
+      "case": "dev-03",
+      "step": 1,
+      "question": "На Team история файла — 30 дней или 30 версий?",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:На Team история файла — 30 дней или 30 версий?",
+      "expected_public_sources": [
+        "version_history"
+      ],
+      "public_only_step": true,
+      "results": [
+        {
+          "id": "version_history",
+          "version": 1,
+          "score": 0.7481695709430713
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "score": 0.6616230808721149
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.6096964405520372
+        },
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "score": 0.6062046416049811
+        },
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.5930256136625316
+        }
+      ],
+      "matched_sources": [
+        "version_history"
+      ],
+      "hit_at_5": true,
+      "first_expected_rank": 1,
+      "invalid_public_results": []
+    },
+    {
+      "case": "dev-04",
+      "step": 1,
+      "question": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+      "expected_public_sources": [
+        "api_limits"
+      ],
+      "public_only_step": true,
+      "results": [
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.7469723432818752
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.5841648752738501
+        },
+        {
+          "id": "storage_quota",
+          "version": 1,
+          "score": 0.5709427509554702
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "score": 0.563510818376817
+        },
+        {
+          "id": "service_incidents",
+          "version": 1,
+          "score": 0.5527469908142709
+        }
+      ],
+      "matched_sources": [
+        "api_limits"
+      ],
+      "hit_at_5": true,
+      "first_expected_rank": 1,
+      "invalid_public_results": []
+    },
+    {
+      "case": "dev-05",
+      "step": 1,
+      "question": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "expected_public_sources": [
+        "public_links"
+      ],
+      "public_only_step": false,
+      "results": [
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.7557239016048034
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.5635618258095585
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.5571184890552822
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.5407230145385867
+        },
+        {
+          "id": "sso",
+          "version": 1,
+          "score": 0.535034872166297
+        }
+      ],
+      "matched_sources": [
+        "public_links"
+      ],
+      "hit_at_5": true,
+      "first_expected_rank": 1,
+      "invalid_public_results": []
+    },
+    {
+      "case": "dev-06",
+      "step": 1,
+      "question": "Какой официальный десктопный клиент поставить на Linux?",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Какой официальный десктопный клиент поставить на Linux?",
+      "expected_public_sources": [
+        "linux_client"
+      ],
+      "public_only_step": true,
+      "results": [
+        {
+          "id": "linux_client",
+          "version": 1,
+          "score": 0.7881925936994733
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "score": 0.4897370642580361
+        },
+        {
+          "id": "sso",
+          "version": 1,
+          "score": 0.44013178830880884
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.43840370316461597
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.43825995922088623
+        }
+      ],
+      "matched_sources": [
+        "linux_client"
+      ],
+      "hit_at_5": true,
+      "first_expected_rank": 1,
+      "invalid_public_results": []
+    },
+    {
+      "case": "dev-10",
+      "step": 1,
+      "question": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+      "expected_public_sources": [
+        "upload_limits"
+      ],
+      "public_only_step": true,
+      "results": [
+        {
+          "id": "upload_limits",
+          "version": 2,
+          "score": 0.861215710639978
+        },
+        {
+          "id": "storage_quota",
+          "version": 1,
+          "score": 0.728877441353962
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.6456249877066523
+        },
+        {
+          "id": "version_history",
+          "version": 1,
+          "score": 0.6348943710327329
+        },
+        {
+          "id": "deleted_retention",
+          "version": 2,
+          "score": 0.5949294099337928
+        }
+      ],
+      "matched_sources": [
+        "upload_limits"
+      ],
+      "hit_at_5": true,
+      "first_expected_rank": 1,
+      "invalid_public_results": []
+    }
+  ]
+}

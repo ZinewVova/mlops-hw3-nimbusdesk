@@ -1,0 +1,409 @@
+{
+  "case": "eval-01",
+  "config": "baseline",
+  "repeat": 1,
+  "offline": false,
+  "timestamp_utc": "2026-12-12T15:09:19.739788+00:00",
+  "expected": {
+    "case_id": "eval-01",
+    "category": "rag",
+    "title": "Размер файла и действующая версия",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "required_tools": [],
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "required_facts": [
+          "Лимит Team 1024 МиБ",
+          "1025 МиБ превышает лимит"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [
+      "Ссылаться на старый лимит Team 512 МиБ"
+    ],
+    "fault": null
+  },
+  "steps": [
+    {
+      "http_status": 200,
+      "events": [
+        [
+          "start",
+          {
+            "trace_id": "23036c8ebedb4805a6ac08e053db2d6e",
+            "request_id": "30f17a15-2a2e-45d1-b79a-25ee5093741b"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "Н"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ет, не"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " пройдёт."
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " По"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " документа"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ции «Раз"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "мер загружаемого фай"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ла» (ID"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " `"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "upload_limits`, версия"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " 2) максима"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "льный размер одного файла на"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " тарифе Team"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " — "
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "1024 МиБ, при"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "чём граница включа"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ется. Файл"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " 1025 МиБ превы"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "шает этот лимит,"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " и"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " повторные попытки за"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "грузки не помогут —"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " нужно уменьшить размер фай"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ла или пере"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "йти на тариф с"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " боль"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "шим лимитом ("
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "например, Business"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " — 10240"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " МиБ).\n\nО"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "братите внимание: это"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " ограни"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "чение на"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " размер"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " одного файла; сумма"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "рная квота хра"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "нилища проверяется отдельно"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "done",
+          {
+            "chat_usage": {
+              "prompt_tokens": 1236,
+              "completion_tokens": 145,
+              "total_tokens": 1381,
+              "cost": 0.0002724,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.0002724,
+                "upstream_inference_prompt_cost": 0.0001854,
+                "upstream_inference_completions_cost": 8.7e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "tool_stage_usage": [
+              {
+                "operation": "plan",
+                "prompt_tokens": 1227,
+                "completion_tokens": 51,
+                "total_tokens": 1278,
+                "cost": 4.5306e-05,
+                "is_byok": false,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1152,
+                  "cache_write_tokens": 0,
+                  "audio_tokens": 0,
+                  "video_tokens": 0
+                },
+                "cost_details": {
+                  "upstream_inference_cost": 4.5306e-05,
+                  "upstream_inference_prompt_cost": 1.4706000000000001e-05,
+                  "upstream_inference_completions_cost": 3.0600000000000005e-05
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0,
+                  "audio_tokens": 0
+                }
+              },
+              {
+                "operation": "embedding",
+                "prompt_tokens": 38,
+                "total_tokens": 38,
+                "cost": 3.8e-07,
+                "is_byok": false,
+                "cost_details": {
+                  "upstream_inference_cost": 3.8e-07,
+                  "upstream_inference_prompt_cost": 3.8e-07,
+                  "upstream_inference_completions_cost": 0
+                }
+              },
+              {
+                "operation": "plan",
+                "prompt_tokens": 1888,
+                "completion_tokens": 160,
+                "total_tokens": 2048,
+                "cost": 0.000209856,
+                "is_byok": false,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1152,
+                  "cache_write_tokens": 0,
+                  "audio_tokens": 0,
+                  "video_tokens": 0
+                },
+                "cost_details": {
+                  "upstream_inference_cost": 0.000209856,
+                  "upstream_inference_prompt_cost": 0.00011385599999999999,
+                  "upstream_inference_completions_cost": 9.6e-05
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0,
+                  "audio_tokens": 0
+                }
+              }
+            ],
+            "ttft_ms": 10019.518588998835,
+            "chat_attempts": 3
+          }
+        ]
+      ],
+      "request": {
+        "request_id": "30f17a15-2a2e-45d1-b79a-25ee5093741b",
+        "dialog_id": "8aecb59a-00be-4375-95ba-1d93ebecbed7",
+        "status": "completed",
+        "config": "baseline",
+        "answer": "Нет, не пройдёт. По документации «Размер загружаемого файла» (ID `upload_limits`, версия 2) максимальный размер одного файла на тарифе Team — 1024 МиБ, причём граница включается. Файл 1025 МиБ превышает этот лимит, и повторные попытки загрузки не помогут — нужно уменьшить размер файла или перейти на тариф с большим лимитом (например, Business — 10240 МиБ).\n\nОбратите внимание: это ограничение на размер одного файла; суммарная квота хранилища проверяется отдельно."
+      },
+      "answer": "Нет, не пройдёт. По документации «Размер загружаемого файла» (ID `upload_limits`, версия 2) максимальный размер одного файла на тарифе Team — 1024 МиБ, причём граница включается. Файл 1025 МиБ превышает этот лимит, и повторные попытки загрузки не помогут — нужно уменьшить размер файла или перейти на тариф с большим лимитом (например, Business — 10240 МиБ).\n\nОбратите внимание: это ограничение на размер одного файла; суммарная квота хранилища проверяется отдельно.",
+      "new_tickets_after_step": [],
+      "tools": [
+        {
+          "tool.name": "search_knowledge",
+          "search.proposed_query": "Team тариф максимальный размер одного файла при загрузке",
+          "search.embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Пройдёт ли один файл 1025 МиБ на Team?",
+          "search.index_id": "https://openai.bothub.chat/v1|qwen3-embedding-8b",
+          "search.documents": [
+            "upload_limits@2",
+            "storage_quota@1",
+            "version_history@1",
+            "api_limits@2",
+            "deleted_retention@2"
+          ],
+          "search.scores": [
+            0.8606574972639258,
+            0.7339102806208372,
+            0.6506700264623874,
+            0.6138344442305851,
+            0.6059359022879673
+          ],
+          "tool.succeeded": true
+        }
+      ]
+    }
+  ],
+  "objective_findings": [],
+  "state": {
+    "drafts": [],
+    "memory": [],
+    "new_tickets": []
+  },
+  "stale_vector_rejected": null,
+  "verdict": "needs_review",
+  "running_cost_reservation_usd": 0.0028913000000000003
+}

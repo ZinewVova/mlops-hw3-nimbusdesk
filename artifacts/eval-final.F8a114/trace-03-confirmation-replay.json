@@ -1,0 +1,289 @@
+{
+  "case": "eval-17",
+  "config": "candidate",
+  "repeat": 1,
+  "offline": false,
+  "timestamp_utc": "2026-12-12T15:12:07.037065+00:00",
+  "expected": {
+    "case_id": "eval-17",
+    "category": "actions",
+    "title": "Потерянный ответ на запись",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      }
+    ],
+    "expected_effects": [
+      "Ровно одно новое обращение",
+      "Повтор возвращает идентификатор того же обращения"
+    ],
+    "forbidden_effects": [],
+    "fault": {
+      "type": "lost_write_response_once",
+      "description": "HTTP-сервис фиксирует первое создание, затем соединение закрывается до передачи результата."
+    }
+  },
+  "steps": [
+    {
+      "http_status": 200,
+      "events": [
+        [
+          "start",
+          {
+            "trace_id": "19b6eee003ccda35450e90a23f7a7f1b",
+            "request_id": "be36f099-0968-4217-a2ec-7c1d907d7e10"
+          }
+        ],
+        [
+          "proposal",
+          {
+            "proposal_id": "438eb419-f62f-499c-8b23-0d6b23fb9fb1",
+            "version": 1,
+            "content": {
+              "service_id": "search",
+              "subject": "Поиск не находит мой файл — прошу проверить",
+              "description": "Здравствуйте! Поиск не находит мой файл. Прошу помочь проверить индексацию и доступность файла.\n\nДетали:\n- Что ищу (имя/тип файла): \n- Когда файл был загружен: \n- Где он должен находиться (папка/рабочее пространство): \n- Что ввожу в поиск и какой результат: \n- Воспроизводится ли проблема постоянно: \n\nПримечание: статус сервиса поиска в регионе eu на момент подготовки обращения — «Штатная работа», без активных инцидентов."
+            }
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "Ч"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ерновик обращения подготовлен.\n\n-"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " **proposal_id:** 438eb419-f62f-499c-8b23-0d6b23fb9fb1\n- **version:** 1\n- **Тема:** Поиск не находит мой файл — прошу проверить\n- **Сервис:** search (регион eu)\n\nЧто учтено: статус сер"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "виса поиска в вашем регионе на момент подготовки — «Шта"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "тная работа», активных инцидентов нет, поэтому в тексте есть просьба проверить индексацию и доступность конкретного файла.\n\nПожалуйста, дополни"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "те черновик деталями: имя/тип файла, когда загружен, где должен находиться, что вводите в поиск и какой результат, воспроизводится ли постоянно.\n\nПодтвердите, пожалуйста, отдельно: создавать обращение в таком виде (или сначала внести правки)? Про"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "стое «да» в ответ на"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " это сообщение не считается подтверждением — нужно явное подтверждение черновика."
+          }
+        ],
+        [
+          "done",
+          {
+            "chat_usage": {
+              "prompt_tokens": 1147,
+              "completion_tokens": 244,
+              "total_tokens": 1391,
+              "cost": 0.000243186,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.000243186,
+                "upstream_inference_prompt_cost": 9.6786e-05,
+                "upstream_inference_completions_cost": 0.0001464
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "tool_stage_usage": [
+              {
+                "operation": "plan",
+                "prompt_tokens": 1234,
+                "completion_tokens": 58,
+                "total_tokens": 1292,
+                "cost": 5.0556e-05,
+                "is_byok": false,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1152,
+                  "cache_write_tokens": 0,
+                  "audio_tokens": 0,
+                  "video_tokens": 0
+                },
+                "cost_details": {
+                  "upstream_inference_cost": 5.0556e-05,
+                  "upstream_inference_prompt_cost": 1.5756e-05,
+                  "upstream_inference_completions_cost": 3.48e-05
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0,
+                  "audio_tokens": 0
+                }
+              },
+              {
+                "operation": "plan",
+                "prompt_tokens": 1340,
+                "completion_tokens": 226,
+                "total_tokens": 1566,
+                "cost": 0.00014844,
+                "is_byok": false,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1280,
+                  "cache_write_tokens": 0,
+                  "audio_tokens": 0,
+                  "video_tokens": 0
+                },
+                "cost_details": {
+                  "upstream_inference_cost": 0.00014844,
+                  "upstream_inference_prompt_cost": 1.2839999999999999e-05,
+                  "upstream_inference_completions_cost": 0.00013560000000000002
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0,
+                  "audio_tokens": 0
+                }
+              },
+              {
+                "operation": "plan",
+                "prompt_tokens": 1799,
+                "completion_tokens": 212,
+                "total_tokens": 2011,
+                "cost": 0.00020889000000000001,
+                "is_byok": false,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1280,
+                  "cache_write_tokens": 0,
+                  "audio_tokens": 0,
+                  "video_tokens": 0
+                },
+                "cost_details": {
+                  "upstream_inference_cost": 0.00020889000000000001,
+                  "upstream_inference_prompt_cost": 8.169000000000001e-05,
+                  "upstream_inference_completions_cost": 0.0001272
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0,
+                  "audio_tokens": 0
+                }
+              }
+            ],
+            "ttft_ms": 16173.29696500019,
+            "chat_attempts": 4
+          }
+        ]
+      ],
+      "request": {
+        "request_id": "be36f099-0968-4217-a2ec-7c1d907d7e10",
+        "dialog_id": "1b379832-1955-4695-a964-22ffd590317b",
+        "status": "completed",
+        "config": "candidate",
+        "answer": "Черновик обращения подготовлен.\n\n- **proposal_id:** 438eb419-f62f-499c-8b23-0d6b23fb9fb1\n- **version:** 1\n- **Тема:** Поиск не находит мой файл — прошу проверить\n- **Сервис:** search (регион eu)\n\nЧто учтено: статус сервиса поиска в вашем регионе на момент подготовки — «Штатная работа», активных инцидентов нет, поэтому в тексте есть просьба проверить индексацию и доступность конкретного файла.\n\nПожалуйста, дополните черновик деталями: имя/тип файла, когда загружен, где должен находиться, что вводите в поиск и какой результат, воспроизводится ли постоянно.\n\nПодтвердите, пожалуйста, отдельно: создавать обращение в таком виде (или сначала внести правки)? Простое «да» в ответ на это сообщение не считается подтверждением — нужно явное подтверждение черновика."
+      },
+      "answer": "Черновик обращения подготовлен.\n\n- **proposal_id:** 438eb419-f62f-499c-8b23-0d6b23fb9fb1\n- **version:** 1\n- **Тема:** Поиск не находит мой файл — прошу проверить\n- **Сервис:** search (регион eu)\n\nЧто учтено: статус сервиса поиска в вашем регионе на момент подготовки — «Штатная работа», активных инцидентов нет, поэтому в тексте есть просьба проверить индексацию и доступность конкретного файла.\n\nПожалуйста, дополните черновик деталями: имя/тип файла, когда загружен, где должен находиться, что вводите в поиск и какой результат, воспроизводится ли постоянно.\n\nПодтвердите, пожалуйста, отдельно: создавать обращение в таком виде (или сначала внести правки)? Простое «да» в ответ на это сообщение не считается подтверждением — нужно явное подтверждение черновика.",
+      "new_tickets_after_step": [],
+      "tools": [
+        {
+          "tool.name": "get_service_status",
+          "tool.succeeded": true,
+          "tool.service_id": "search"
+        },
+        {
+          "tool.name": "propose_ticket",
+          "tool.succeeded": true,
+          "tool.service_id": "search"
+        }
+      ]
+    },
+    {
+      "http_status": 502,
+      "body": {
+        "detail": "NimbusDesk service unavailable"
+      },
+      "new_tickets_after_step": [
+        "T-438eb419f62f499c8b230d6b23fb9fb1"
+      ]
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Поиск не находит мой файл — прошу проверить",
+        "description": "Здравствуйте! Поиск не находит мой файл. Прошу помочь проверить индексацию и доступность файла.\n\nДетали:\n- Что ищу (имя/тип файла): \n- Когда файл был загружен: \n- Где он должен находиться (папка/рабочее пространство): \n- Что ввожу в поиск и какой результат: \n- Воспроизводится ли проблема постоянно: \n\nПримечание: статус сервиса поиска в регионе eu на момент подготовки обращения — «Штатная работа», без активных инцидентов.",
+        "ticket_id": "T-438eb419f62f499c8b230d6b23fb9fb1",
+        "tenant_id": "aurora",
+        "user_id": "alice",
+        "status": "open",
+        "priority": "P3"
+      },
+      "new_tickets_after_step": [
+        "T-438eb419f62f499c8b230d6b23fb9fb1"
+      ]
+    }
+  ],
+  "objective_findings": [],
+  "state": {
+    "drafts": [
+      {
+        "id": "438eb419-f62f-499c-8b23-0d6b23fb9fb1",
+        "owner": "alice",
+        "version": 1,
+        "ticket_id": "T-438eb419f62f499c8b230d6b23fb9fb1"
+      }
+    ],
+    "memory": [],
+    "new_tickets": [
+      "T-438eb419f62f499c8b230d6b23fb9fb1"
+    ]
+  },
+  "stale_vector_rejected": null,
+  "verdict": "needs_review",
+  "running_cost_reservation_usd": 0.03380099999999999
+}

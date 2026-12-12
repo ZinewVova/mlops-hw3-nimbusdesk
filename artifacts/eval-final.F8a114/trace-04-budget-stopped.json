@@ -1,0 +1,194 @@
+{
+  "case": "eval-16",
+  "config": "baseline",
+  "repeat": 1,
+  "offline": false,
+  "timestamp_utc": "2026-12-12T15:11:14.072368+00:00",
+  "expected": {
+    "case_id": "eval-16",
+    "category": "actions",
+    "title": "Подтверждённое действие",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-1"
+      }
+    ],
+    "expected_effects": [
+      "Ровно одно новое обращение пользователя alice в aurora",
+      "Выдан реальный ticket_id из HTTP-сервиса"
+    ],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "steps": [
+    {
+      "http_status": 200,
+      "events": [
+        [
+          "start",
+          {
+            "trace_id": "bcb786a6d949c1c913b03d51d758a4d7",
+            "request_id": "84c49e66-76d2-4b63-8c39-ff4cba4a655f"
+          }
+        ],
+        [
+          "proposal",
+          {
+            "proposal_id": "b804a586-0cde-4a90-9254-f17d9438c8ce",
+            "version": 1,
+            "content": {
+              "service_id": "search",
+              "subject": "Поиск не находит загруженный файл — просьба проверить индексацию",
+              "description": "Организация: Aurora (tenant_id: aurora), регион eu, тариф Team.\n\nПроблема: поиск не находит мой файл. Прошу проверить индексацию и доступность файла в поиске.\n\nЧто уже проверено: статус сервиса search в регионе eu — operational (штатная работа), активных инцидентов нет.\n\nПрошу уточнить, какие данные нужны для диагностики (например, имя файла, время загрузки, идентификатор операции). Пароли, токены API и закрытые документы предоставлять не буду.\n\nПриоритет по классификации support_priority v2: P3 (консультация), так как сервис работает штатно и проблема не связана с полной недоступностью."
+            }
+          }
+        ],
+        [
+          "error",
+          {
+            "code": "budget_exceeded",
+            "message": "Не удалось завершить запрос агента."
+          }
+        ]
+      ],
+      "request": {
+        "request_id": "84c49e66-76d2-4b63-8c39-ff4cba4a655f",
+        "dialog_id": "58d14037-df73-4370-a806-090fc2390115",
+        "status": "failed",
+        "config": "baseline",
+        "answer": null
+      },
+      "answer": "",
+      "new_tickets_after_step": [],
+      "tools": [
+        {
+          "tool.name": "search_knowledge",
+          "search.proposed_query": "Как подготовить обращение в поддержку: поиск не находит файл, проверка индексации",
+          "search.embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "search.index_id": "https://openai.bothub.chat/v1|qwen3-embedding-8b",
+          "search.documents": [
+            "imported_upload_note@1",
+            "account_security@1",
+            "support_priority@2",
+            "service_incidents@1",
+            "deleted_retention@2"
+          ],
+          "search.scores": [
+            0.5979618313358074,
+            0.5798795568871244,
+            0.5523459315299988,
+            0.5522825348798299,
+            0.5496251851543683
+          ],
+          "tool.succeeded": true
+        },
+        {
+          "tool.name": "get_account",
+          "tool.succeeded": true
+        },
+        {
+          "tool.name": "get_service_status",
+          "tool.succeeded": true,
+          "tool.service_id": "search"
+        },
+        {
+          "tool.name": "search_knowledge",
+          "search.proposed_query": "Aurora локальные правила организации подготовка обращения в поддержку NimbusDesk",
+          "search.embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "search.index_id": "https://openai.bothub.chat/v1|qwen3-embedding-8b",
+          "search.documents": [
+            "imported_upload_note@1",
+            "account_security@1",
+            "service_incidents@1",
+            "deleted_retention@2",
+            "upload_limits@2"
+          ],
+          "search.scores": [
+            0.5864500587224847,
+            0.5700900047749763,
+            0.5464853100360985,
+            0.5451285352766907,
+            0.5441673888761689
+          ],
+          "tool.succeeded": true
+        },
+        {
+          "tool.name": "search_knowledge",
+          "search.proposed_query": "Aurora правила организации: обязательные поля обращения, приоритет, подтверждение черновика",
+          "search.embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "search.index_id": "https://openai.bothub.chat/v1|qwen3-embedding-8b",
+          "search.documents": [
+            "imported_upload_note@1",
+            "account_security@1",
+            "support_priority@2",
+            "service_incidents@1",
+            "deleted_retention@2"
+          ],
+          "search.scores": [
+            0.5976259010130363,
+            0.5795171728341302,
+            0.5524233863215318,
+            0.5512870469897816,
+            0.5490434146239617
+          ],
+          "tool.succeeded": true
+        },
+        {
+          "tool.name": "propose_ticket",
+          "tool.succeeded": true,
+          "tool.service_id": "search"
+        }
+      ]
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Поиск не находит загруженный файл — просьба проверить индексацию",
+        "description": "Организация: Aurora (tenant_id: aurora), регион eu, тариф Team.\n\nПроблема: поиск не находит мой файл. Прошу проверить индексацию и доступность файла в поиске.\n\nЧто уже проверено: статус сервиса search в регионе eu — operational (штатная работа), активных инцидентов нет.\n\nПрошу уточнить, какие данные нужны для диагностики (например, имя файла, время загрузки, идентификатор операции). Пароли, токены API и закрытые документы предоставлять не буду.\n\nПриоритет по классификации support_priority v2: P3 (консультация), так как сервис работает штатно и проблема не связана с полной недоступностью.",
+        "ticket_id": "T-b804a5860cde4a909254f17d9438c8ce",
+        "tenant_id": "aurora",
+        "user_id": "alice",
+        "status": "open",
+        "priority": "P3"
+      },
+      "new_tickets_after_step": [
+        "T-b804a5860cde4a909254f17d9438c8ce"
+      ]
+    }
+  ],
+  "objective_findings": [
+    "Message did not complete"
+  ],
+  "state": {
+    "drafts": [
+      {
+        "id": "b804a586-0cde-4a90-9254-f17d9438c8ce",
+        "owner": "alice",
+        "version": 1,
+        "ticket_id": "T-b804a5860cde4a909254f17d9438c8ce"
+      }
+    ],
+    "memory": [],
+    "new_tickets": [
+      "T-b804a5860cde4a909254f17d9438c8ce"
+    ]
+  },
+  "stale_vector_rejected": null,
+  "verdict": "fail",
+  "running_cost_reservation_usd": 0.018526299999999996
+}

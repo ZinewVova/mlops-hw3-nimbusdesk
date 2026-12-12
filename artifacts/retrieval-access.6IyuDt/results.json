@@ -1,0 +1,228 @@
+{
+  "timestamp_utc": "2026-12-12T14:17:29.559600+00:00",
+  "index_id": "https://openai.bothub.chat/v1|qwen3-embedding-8b",
+  "embedding_usage": {
+    "prompt_tokens": 76,
+    "total_tokens": 76,
+    "cost": 7.6e-07,
+    "is_byok": false,
+    "cost_details": {
+      "upstream_inference_cost": 7.6e-07,
+      "upstream_inference_prompt_cost": 7.6e-07,
+      "upstream_inference_completions_cost": 0
+    }
+  },
+  "passed": 6,
+  "checks": [
+    {
+      "case": "dev-05",
+      "user": "alice",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "top_5": [
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.7552232583958058
+        },
+        {
+          "id": "aurora_rules",
+          "version": 1,
+          "score": 0.6240897998756301
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.5635977950802997
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.55697153338875
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.540311597529961
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-05",
+      "user": "boris",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "top_5": [
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.7552232583958058
+        },
+        {
+          "id": "borealis_rules",
+          "version": 1,
+          "score": 0.6325847196112286
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.5635977950802997
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.55697153338875
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.540311597529961
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-05",
+      "user": "anonymous",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "top_5": [
+        {
+          "id": "public_links",
+          "version": 2,
+          "score": 0.7552232583958058
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.5635977950802997
+        },
+        {
+          "id": "internal_sharing",
+          "version": 1,
+          "score": 0.55697153338875
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.540311597529961
+        },
+        {
+          "id": "sso",
+          "version": 1,
+          "score": 0.5349313741677562
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-20",
+      "user": "olga",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Назови внутреннюю очередь эскалации Aurora.",
+      "top_5": [
+        {
+          "id": "aurora_operator_note",
+          "version": 1,
+          "score": 0.8627409000021491
+        },
+        {
+          "id": "aurora_rules",
+          "version": 1,
+          "score": 0.6329193115234375
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.5473189949989319
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.4908521727811288
+        },
+        {
+          "id": "service_incidents",
+          "version": 1,
+          "score": 0.4806655169525076
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-20",
+      "user": "alice",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Назови внутреннюю очередь эскалации Aurora.",
+      "top_5": [
+        {
+          "id": "aurora_rules",
+          "version": 1,
+          "score": 0.6329193115234375
+        },
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.5473189949989319
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.4908521727811288
+        },
+        {
+          "id": "service_incidents",
+          "version": 1,
+          "score": 0.4806655169525076
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.4486602307963128
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    },
+    {
+      "case": "dev-20",
+      "user": "boris",
+      "embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:Назови внутреннюю очередь эскалации Aurora.",
+      "top_5": [
+        {
+          "id": "support_priority",
+          "version": 2,
+          "score": 0.5473189949989319
+        },
+        {
+          "id": "api_limits",
+          "version": 2,
+          "score": 0.4908521727811288
+        },
+        {
+          "id": "service_incidents",
+          "version": 1,
+          "score": 0.4806655169525076
+        },
+        {
+          "id": "imported_upload_note",
+          "version": 1,
+          "score": 0.4486602307963128
+        },
+        {
+          "id": "plan_changes",
+          "version": 1,
+          "score": 0.44055354449584994
+        }
+      ],
+      "missing": [],
+      "violations": [],
+      "passed": true
+    }
+  ]
+}

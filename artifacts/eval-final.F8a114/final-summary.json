@@ -1,0 +1,55 @@
+{
+  "offline": false,
+  "planned": {
+    "baseline": 72,
+    "candidate": 72
+  },
+  "score": {
+    "baseline": {
+      "attempts": 72,
+      "passed": 62,
+      "failed": 10,
+      "pending": 0,
+      "runner_errors": 0,
+      "retrieval_hits_at_5": 26,
+      "labeled_questions": 30,
+      "follow_up_hits_at_5": 0,
+      "labeled_follow_ups": 4,
+      "scenario_success_rate": 0.8611111111111112,
+      "tokens_reported_on_completed_turns": {
+        "chat_input": 406020,
+        "chat_output": 33012,
+        "embedding_input": 2505
+      },
+      "provider_cost_reported_on_completed_turns_usd": 0.04319976,
+      "provider_calls_with_reported_cost": 350,
+      "ttft_p95_ms": 25163.71,
+      "ttft_measured_turns": 91,
+      "attempts_planned": 72,
+      "attempts_expected_for_all_shards": 72
+    },
+    "candidate": {
+      "attempts": 72,
+      "passed": 64,
+      "failed": 8,
+      "pending": 0,
+      "runner_errors": 0,
+      "retrieval_hits_at_5": 28,
+      "labeled_questions": 30,
+      "follow_up_hits_at_5": 2,
+      "labeled_follow_ups": 4,
+      "scenario_success_rate": 0.8888888888888888,
+      "tokens_reported_on_completed_turns": {
+        "chat_input": 397153,
+        "chat_output": 33776,
+        "embedding_input": 2424
+      },
+      "provider_cost_reported_on_completed_turns_usd": 0.04162901,
+      "provider_calls_with_reported_cost": 347,
+      "ttft_p95_ms": 24012.52,
+      "ttft_measured_turns": 92,
+      "attempts_planned": 72,
+      "attempts_expected_for_all_shards": 72
+    }
+  }
+}

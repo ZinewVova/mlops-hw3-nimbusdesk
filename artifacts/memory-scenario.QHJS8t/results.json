@@ -1,0 +1,10 @@
+{
+  "scenario": "memory_lifecycle",
+  "model_mode": "scripted",
+  "persisted_across_sessions": "Предпочитаю Linux",
+  "other_user": "В памяти нет предпочтений.",
+  "other_user_update_http_status": 404,
+  "updated": "Предпочитаю Fedora",
+  "after_delete": "В памяти нет предпочтений.",
+  "passed": true
+}

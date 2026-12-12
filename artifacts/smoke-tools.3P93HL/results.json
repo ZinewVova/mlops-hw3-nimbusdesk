@@ -1,0 +1,116 @@
+{
+  "timestamp_utc": "2026-12-12T14:29:13.875431+00:00",
+  "model": "deepseek-v4.1-flash-1017",
+  "results": [
+    {
+      "user": "alice",
+      "planning_usage": {
+        "prompt_tokens": 296,
+        "completion_tokens": 21,
+        "total_tokens": 317,
+        "cost": 5.700000000000001e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 5.700000000000001e-05,
+          "upstream_inference_prompt_cost": 4.440000000000001e-05,
+          "upstream_inference_completions_cost": 1.2600000000000003e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "expected_plan": "Team",
+      "passed": true,
+      "usage": {
+        "prompt_tokens": 70,
+        "completion_tokens": 10,
+        "total_tokens": 80,
+        "cost": 1.65e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 1.65e-05,
+          "upstream_inference_prompt_cost": 1.05e-05,
+          "upstream_inference_completions_cost": 6e-06
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "answer": "У вашей организации тариф **Team**.",
+      "plan_returned_by_api": "Team",
+      "first_text_ms": 6098.890752999068,
+      "duration_ms": 6493.534919000012
+    },
+    {
+      "user": "boris",
+      "planning_usage": {
+        "prompt_tokens": 296,
+        "completion_tokens": 22,
+        "total_tokens": 318,
+        "cost": 5.7600000000000004e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 5.7600000000000004e-05,
+          "upstream_inference_prompt_cost": 4.440000000000001e-05,
+          "upstream_inference_completions_cost": 1.3199999999999997e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "expected_plan": "Business",
+      "passed": true,
+      "usage": {
+        "prompt_tokens": 70,
+        "completion_tokens": 10,
+        "total_tokens": 80,
+        "cost": 1.65e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 1.65e-05,
+          "upstream_inference_prompt_cost": 1.05e-05,
+          "upstream_inference_completions_cost": 6e-06
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "answer": "Тариф вашей организации — **Business**.",
+      "plan_returned_by_api": "Business",
+      "first_text_ms": 6386.135878999994,
+      "duration_ms": 6386.991504001344
+    }
+  ]
+}

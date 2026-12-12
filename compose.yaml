@@ -1,0 +1,93 @@
+name: mlops-hw3-nimbusdesk
+x-python: &python
+  image: mlops-hw3-nimbusdesk-python:local
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?run make init}
+      POSTGRES_DB: nimbus
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *python
+    build: .
+    command: ["python", "-m", "tools.bootstrap", "migrate"]
+    environment: &admin
+      PGHOST: db
+      PGDATABASE: nimbus
+      PGUSER: postgres
+      PGPASSWORD: ${DB_ADMIN_PASSWORD}
+      APP_PASSWORD: ${DB_APP_PASSWORD}
+      DOMAIN_PASSWORD: ${DB_DOMAIN_PASSWORD}
+    depends_on:
+      db: {condition: service_healthy}
+  domain:
+    <<: *python
+    pull_policy: never
+    command: ["uvicorn", "domain.main:api", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      PGHOST: db
+      PGDATABASE: nimbus
+      PGUSER: nimbus_domain
+      PGPASSWORD: ${DB_DOMAIN_PASSWORD}
+      NIMBUS_TOKEN_ALICE: ${NIMBUS_TOKEN_ALICE:-}
+      NIMBUS_TOKEN_ANTON: ${NIMBUS_TOKEN_ANTON:-}
+      NIMBUS_TOKEN_BORIS: ${NIMBUS_TOKEN_BORIS:-}
+      NIMBUS_TOKEN_OLGA: ${NIMBUS_TOKEN_OLGA:-}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  jaeger:
+    image: jaegertracing/all-in-one:1.67.0
+    ports: ["127.0.0.1:16686:16686"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+  app:
+    <<: *python
+    pull_policy: never
+    command: ["uvicorn", "app.main:api", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8010:8000"]
+    environment: &agent_env
+      PGHOST: db
+      PGDATABASE: nimbus
+      PGUSER: nimbus_app
+      PGPASSWORD: ${DB_APP_PASSWORD}
+      NIMBUS_TOKEN_ALICE: ${NIMBUS_TOKEN_ALICE:-}
+      NIMBUS_TOKEN_ANTON: ${NIMBUS_TOKEN_ANTON:-}
+      NIMBUS_TOKEN_BORIS: ${NIMBUS_TOKEN_BORIS:-}
+      NIMBUS_TOKEN_OLGA: ${NIMBUS_TOKEN_OLGA:-}
+      BOTHUB_BASE_URL: ${BOTHUB_BASE_URL:-https://openai.bothub.chat/v1}
+      BOTHUB_API_KEY: ${BOTHUB_API_KEY:-}
+      RECOVER_REQUESTS: "1"
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      CHAT_MODEL: ${CHAT_MODEL:-deepseek-v4.1-flash-1017}
+      EMBED_MODEL: ${EMBED_MODEL:-qwen3-embedding-8b}
+      REASONING_EFFORT: "${REASONING_EFFORT:-none}"
+      CHAT_MAX_TOKENS: "${CHAT_MAX_TOKENS:-350}"
+      CHAT_TEMPERATURE: "${CHAT_TEMPERATURE:-0.2}"
+      EMBED_DIMENSIONS: "${EMBED_DIMENSIONS:-}"
+      EMBED_QUERY_INSTRUCTION: "${EMBED_QUERY_INSTRUCTION:-Given a NimbusDesk support question, retrieve documentation passages that answer the question.}"
+      DOMAIN_URL: http://domain:8001
+      TRACE_UI: http://jaeger:16686
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      jaeger: {condition: service_started}
+      domain: {condition: service_started}
+  evaluate:
+    <<: *python
+    profiles: ["evaluation"]
+    pull_policy: never
+    command: ["python", "-m", "evaluation.full_scenario"]
+    environment:
+      <<: [*admin, *agent_env]
+      DOMAIN_URL: http://127.0.0.1:1
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+volumes:
+  db-data:

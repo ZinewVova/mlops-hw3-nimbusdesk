@@ -1,0 +1,40 @@
+{
+  "config": "candidate",
+  "offline": true,
+  "timestamp_utc": "2026-12-12T19:37:30.216712+00:00",
+  "trace_id": "14ae5b72a07b88cebe47d5b326be2e1a",
+  "turn": 2,
+  "agent.tool": {
+    "tool.name": "search_knowledge",
+    "search.filter.status": "current",
+    "search.filter.scopes": [
+      "public",
+      "tenant"
+    ],
+    "search.filter.tenant": "own",
+    "search.query_source": "rewrite",
+    "search.chunk_ids": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "search.index_id": "offline-scenario",
+    "search.documents": [
+      "upload_limits@2",
+      "plan_changes@1",
+      "version_history@1",
+      "storage_quota@1",
+      "public_links@2"
+    ],
+    "search.scores": [
+      0.5135525910130955,
+      0.2977750001912791,
+      0.20365326999063926,
+      0.1226278678969932,
+      0.1019294382875251
+    ],
+    "tool.succeeded": true
+  }
+}

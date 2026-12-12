@@ -1,0 +1,28 @@
+{
+  "split": "final",
+  "cases": [
+    "eval-01",
+    "eval-05",
+    "eval-08",
+    "eval-11",
+    "eval-17",
+    "eval-19",
+    "eval-24",
+    "own-13",
+    "own-14",
+    "own-15"
+  ],
+  "repeats": 1,
+  "configurations": [
+    "baseline",
+    "candidate"
+  ],
+  "order": "serial, alternate which configuration runs first across cases",
+  "primary_metric": "inclusive p95 full agent.turn duration in milliseconds on equivalent message positions completed by both configurations",
+  "failed_turns": "report separately, including terminal error codes; candidate may not have more terminal message failures than baseline",
+  "maximum_candidate_to_baseline_p95_ratio": 1.2,
+  "budget_reservation_usd": 0.087,
+  "prior_conservative_reservation_usd": 0.80759,
+  "earlier_dev_and_other_check_reservation_usd": 0.1,
+  "aborted_first_call_max_reservation_usd": 0.0039965
+}

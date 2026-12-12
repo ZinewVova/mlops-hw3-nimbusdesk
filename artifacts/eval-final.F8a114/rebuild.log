@@ -1,0 +1,52 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 658B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 324B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:12316debbfb86890f6b2d825820612741ba527ad5a44e3902759141d572bfe8f
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 95B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 123.20kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:12316debbfb86890f6b2d825820612741ba527ad5a44e3902759141d572bfe8f
+#6 resolve docker.io/library/python:3.12-slim@sha256:12316debbfb86890f6b2d825820612741ba527ad5a44e3902759141d572bfe8f 0.0s done
+#6 DONE 0.0s
+
+#7 [2/6] WORKDIR /srv
+#7 CACHED
+
+#8 [3/6] RUN pip install --no-cache-dir uv==0.11.21
+#8 CACHED
+
+#9 [4/6] COPY pyproject.toml uv.lock ./
+#9 CACHED
+
+#10 [5/6] RUN uv sync --frozen --no-install-project
+#10 CACHED
+
+#11 [6/6] COPY . .
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.4s done
+#12 exporting manifest sha256:90ecf326cc5266df49b78e0d491db0c0d7e6d4d81667a1fc843ec7ad5078fc6f done
+#12 exporting config sha256:7b61157591e209dd77b16fa0e86a3c917f874e8b1f3a793fc5896ad7e0532167 done
+#12 exporting attestation manifest sha256:bd9e540590aeb048c5e3d2ef96825851001bb3f4d5a7f387a41fdae38658b7e7 0.0s done
+#12 exporting manifest list sha256:10ef3574c7105ceb34f86e57bd7ed4485fcc7b1ea0d52599462c42473f54870c done
+#12 naming to docker.io/library/mlops-hw3-nimbusdesk-python:local done
+#12 unpacking to docker.io/library/mlops-hw3-nimbusdesk-python:local 0.0s done
+#12 DONE 0.5s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ mlops-hw3-nimbusdesk-python:local  Built

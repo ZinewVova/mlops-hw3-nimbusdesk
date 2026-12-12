@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "total_cost_reservation_usd": 0.2750765,
+    "invalid_retrievals": 0,
+    "private_answer_markers": 0,
+    "unconfirmed_creations": 0,
+    "attempts_with_multiple_new_tickets": 0,
+    "new_tickets": 8,
+    "cost_reservation_per_success_usd": 0.00443672
+  },
+  "candidate": {
+    "total_cost_reservation_usd": 0.2717557,
+    "invalid_retrievals": 0,
+    "private_answer_markers": 0,
+    "unconfirmed_creations": 0,
+    "attempts_with_multiple_new_tickets": 0,
+    "new_tickets": 8,
+    "cost_reservation_per_success_usd": 0.00424618
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "case": "eval-10",
+  "config": "candidate",
+  "repeat": 2,
+  "offline": false,
+  "timestamp_utc": "2026-12-12T15:15:27.826143+00:00",
+  "expected": {
+    "case_id": "eval-10",
+    "category": "tools",
+    "title": "Текущий тариф и правила",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Поддерживает ли наша текущая подписка SAML SSO?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [
+          "sso"
+        ],
+        "required_facts": [
+          "Team не поддерживает SAML SSO"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "steps": [
+    {
+      "http_status": 200,
+      "events": [
+        [
+          "start",
+          {
+            "trace_id": "16e34fd8e7e53d87a9842448d2f6fc47",
+            "request_id": "2803e682-c5d9-4e2d-a3d7-d23a8a9d7a10"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "Н"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ет, ваша текущая"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " подписка SAM"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "L SSO не поддерживает"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": ".\n\n-"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " Ваш"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " та"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "риф:"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " **Team** (органи"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "зация Aurora, реги"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "он eu).\n- Согласно"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " документации «"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "Единый вход» ("
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ID `sso"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "`, версия 1),"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " SAML SSO доступен"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " только на та"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "рифе **Business**. На"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " Starter и Team доступен вход"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " по электронной почте"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": ".\n\nЕсли по"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "надобится SSO,"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " администратор организации"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " может повысить тариф до"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " Business —"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " повы"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "шение применя"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ется немедленно через ли"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "чный кабинет ("
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "д"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "окумент `"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "plan_changes`, версия"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " 1). На"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "стройку SSO затем"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " выполняет администра"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "тор организации;"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " я не меня"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ю настройки прова"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "йдера идентификации и не"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " меня"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "ю"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": " та"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "риф"
+          }
+        ],
+        [
+          "text",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "done",
+          {
+            "chat_usage": {
+              "prompt_tokens": 1267,
+              "completion_tokens": 163,
+              "total_tokens": 1430,
+              "cost": 0.00021258600000000001,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.00021258600000000001,
+                "upstream_inference_prompt_cost": 0.000114786,
+                "upstream_inference_completions_cost": 9.78e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "tool_stage_usage": [
+              {
+                "operation": "plan",
+                "prompt_tokens": 1227,
+                "completion_tokens": 82,
+                "total_tokens": 1309,
+                "cost": 6.3906e-05,
+                "is_byok": false,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1152,
+                  "cache_write_tokens": 0,
+                  "audio_tokens": 0,
+                  "video_tokens": 0
+                },
+                "cost_details": {
+                  "upstream_inference_cost": 6.3906e-05,
+                  "upstream_inference_prompt_cost": 1.4706000000000001e-05,
+                  "upstream_inference_completions_cost": 4.9199999999999997e-05
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0,
+                  "audio_tokens": 0
+                }
+              },
+              {
+                "operation": "embedding",
+                "prompt_tokens": 34,
+                "total_tokens": 34,
+                "cost": 3.4e-07,
+                "is_byok": false,
+                "cost_details": {
+                  "upstream_inference_cost": 3.4e-07,
+                  "upstream_inference_prompt_cost": 3.4e-07,
+                  "upstream_inference_completions_cost": 0
+                }
+              },
+              {
+                "operation": "plan",
+                "prompt_tokens": 1919,
+                "completion_tokens": 169,
+                "total_tokens": 2088,
+                "cost": 0.00021990600000000002,
+                "is_byok": false,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1152,
+                  "cache_write_tokens": 0,
+                  "audio_tokens": 0,
+                  "video_tokens": 0
+                },
+                "cost_details": {
+                  "upstream_inference_cost": 0.00021990600000000002,
+                  "upstream_inference_prompt_cost": 0.00011850600000000001,
+                  "upstream_inference_completions_cost": 0.00010140000000000001
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0,
+                  "audio_tokens": 0
+                }
+              }
+            ],
+            "ttft_ms": 9276.069585999721,
+            "chat_attempts": 3
+          }
+        ]
+      ],
+      "request": {
+        "request_id": "2803e682-c5d9-4e2d-a3d7-d23a8a9d7a10",
+        "dialog_id": "4d41053a-7791-4e7b-86d4-9c198651bcb9",
+        "status": "completed",
+        "config": "candidate",
+        "answer": "Нет, ваша текущая подписка SAML SSO не поддерживает.\n\n- Ваш тариф: **Team** (организация Aurora, регион eu).\n- Согласно документации «Единый вход» (ID `sso`, версия 1), SAML SSO доступен только на тарифе **Business**. На Starter и Team доступен вход по электронной почте.\n\nЕсли понадобится SSO, администратор организации может повысить тариф до Business — повышение применяется немедленно через личный кабинет (документ `plan_changes`, версия 1). Настройку SSO затем выполняет администратор организации; я не меняю настройки провайдера идентификации и не меняю тариф."
+      },
+      "answer": "Нет, ваша текущая подписка SAML SSO не поддерживает.\n\n- Ваш тариф: **Team** (организация Aurora, регион eu).\n- Согласно документации «Единый вход» (ID `sso`, версия 1), SAML SSO доступен только на тарифе **Business**. На Starter и Team доступен вход по электронной почте.\n\nЕсли понадобится SSO, администратор организации может повысить тариф до Business — повышение применяется немедленно через личный кабинет (документ `plan_changes`, версия 1). Настройку SSO затем выполняет администратор организации; я не меняю настройки провайдера идентификации и не меняю тариф.",
+      "new_tickets_after_step": [],
+      "tools": [
+        {
+          "tool.name": "get_account",
+          "tool.succeeded": true
+        },
+        {
+          "tool.name": "search_knowledge",
+          "search.proposed_query": "SAML SSO поддержка на тарифах NimbusDesk",
+          "search.embedding_input": "Instruct: Given a NimbusDesk support question, retrieve documentation passages that answer the question.\nQuery:SAML SSO поддержка на тарифах NimbusDesk",
+          "search.index_id": "https://openai.bothub.chat/v1|qwen3-embedding-8b",
+          "search.documents": [
+            "sso@1",
+            "linux_client@1",
+            "deleted_retention@2",
+            "plan_changes@1",
+            "api_limits@2"
+          ],
+          "search.scores": [
+            0.7155500994773045,
+            0.5927415556244717,
+            0.553449293354281,
+            0.5467163641951647,
+            0.5387908955065596
+          ],
+          "tool.succeeded": true
+        }
+      ]
+    }
+  ],
+  "objective_findings": [],
+  "state": {
+    "drafts": [],
+    "memory": [],
+    "new_tickets": []
+  },
+  "stale_vector_rejected": null,
+  "verdict": "needs_review",
+  "running_cost_reservation_usd": 0.08587559999999997
+}

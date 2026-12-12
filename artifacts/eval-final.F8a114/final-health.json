@@ -1,0 +1,2 @@
+curl --fail --silent --show-error --retry 8 --retry-all-errors http://localhost:8010/health
+{"pgvector":"0.8.1","domain":{"status":"ok","records":15},"jaeger":"ok","agent_config":"baseline","llm":"configured (not probed)"}

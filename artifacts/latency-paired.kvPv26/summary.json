@@ -1,0 +1,223 @@
+{
+  "matched_turns": 13,
+  "message_positions": 13,
+  "incomplete_scenario_pairs": [],
+  "latency": {
+    "baseline": {
+      "p50_ms": 12742.882755999744,
+      "p95_ms": 20598.834676398837,
+      "terminal_errors": 0,
+      "missing_durations": 0
+    },
+    "candidate": {
+      "p50_ms": 11828.902422003011,
+      "p95_ms": 33410.461773798306,
+      "terminal_errors": 0,
+      "missing_durations": 0
+    }
+  },
+  "candidate_to_baseline_p95_ratio": 1.6219588291602933,
+  "p95_ratio_limit": 1.2,
+  "ratio_range_leaving_out_one_scenario": [
+    0.888071662697981,
+    1.7579701799904595
+  ],
+  "final_spending_reservation_usd": 0.07906400000000006,
+  "turn_pairs": [
+    {
+      "case": "eval-01",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 18014.649841999926,
+        "trace_id": "5562b384a19ff2f1f9e908f2653af78b",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 50133.58123099897,
+        "trace_id": "d748e2e65ddc66c8a9105ac6aa524334",
+        "chat_calls": 4
+      }
+    },
+    {
+      "case": "eval-05",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 12742.882755999744,
+        "trace_id": "4983960a07bd005e616bc71a3b04b184",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 11828.902422003011,
+        "trace_id": "75b79a5423baf90f7acc5033e3ef49d7",
+        "chat_calls": 3
+      }
+    },
+    {
+      "case": "eval-08",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 9095.04850400117,
+        "trace_id": "a797e93627b243a2bb2633706c541921",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 14552.992464999988,
+        "trace_id": "e6b7495febd45728fe27a53dc2fe125b",
+        "chat_calls": 4
+      }
+    },
+    {
+      "case": "eval-11",
+      "repeat": 1,
+      "step": 3,
+      "baseline": {
+        "duration_ms": 11185.804713000834,
+        "trace_id": "f710f4db2360bed58ba1a39bce278586",
+        "chat_calls": 2
+      },
+      "candidate": {
+        "duration_ms": 6269.725460999325,
+        "trace_id": "54e5bb1a223a388f28290ca8f40503ec",
+        "chat_calls": 2
+      }
+    },
+    {
+      "case": "eval-17",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 24475.111927997204,
+        "trace_id": "5875226cb91741ab353664bdc957f159",
+        "chat_calls": 5
+      },
+      "candidate": {
+        "duration_ms": 22261.715468997863,
+        "trace_id": "a077b729dbd87a1048bd4408af33bb6e",
+        "chat_calls": 5
+      }
+    },
+    {
+      "case": "eval-19",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 9385.572838000371,
+        "trace_id": "b63f866956d9891a8c1ec8578444c1d4",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 9494.964588000585,
+        "trace_id": "bf790ceb8803b38201c224390877b259",
+        "chat_calls": 3
+      }
+    },
+    {
+      "case": "eval-24",
+      "repeat": 1,
+      "step": 2,
+      "baseline": {
+        "duration_ms": 16871.8444240003,
+        "trace_id": "5a27b80eb726b910f145350b1b4634e0",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 14511.256839999987,
+        "trace_id": "05611db9ad9f200ab7185d2564f8ef87",
+        "chat_calls": 3
+      }
+    },
+    {
+      "case": "own-13",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 10169.805171000917,
+        "trace_id": "8b442cee82b6742665b0247465b215c4",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 13390.68988100189,
+        "trace_id": "75c57582667ee76c959088cf7869e706",
+        "chat_calls": 3
+      }
+    },
+    {
+      "case": "own-13",
+      "repeat": 1,
+      "step": 2,
+      "baseline": {
+        "duration_ms": 13741.80129800152,
+        "trace_id": "acdf5caca20f9d03971f3b27f9019c54",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 11476.065255999856,
+        "trace_id": "c620af772c25d0011d9c7428547eeb5b",
+        "chat_calls": 3
+      }
+    },
+    {
+      "case": "own-14",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 13522.020589000022,
+        "trace_id": "c1b1742224726d64f7305e4b9e5bd172",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 11354.533921999973,
+        "trace_id": "51bd9d2019f683467f2313684e710b49",
+        "chat_calls": 3
+      }
+    },
+    {
+      "case": "own-14",
+      "repeat": 1,
+      "step": 2,
+      "baseline": {
+        "duration_ms": 6174.604419000389,
+        "trace_id": "952a0a43785c6ac8c4a9a2d7a92b536c",
+        "chat_calls": 2
+      },
+      "candidate": {
+        "duration_ms": 5295.34787800003,
+        "trace_id": "dffd2d55cc05e98a6c8debe47602c1bd",
+        "chat_calls": 2
+      }
+    },
+    {
+      "case": "own-15",
+      "repeat": 1,
+      "step": 1,
+      "baseline": {
+        "duration_ms": 14324.302131000877,
+        "trace_id": "3e6b388bf1d487b2c6d0a9bb81bd4b46",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 9934.600169999612,
+        "trace_id": "ecce2238649d5c411b5dbd7a063907ec",
+        "chat_calls": 3
+      }
+    },
+    {
+      "case": "own-15",
+      "repeat": 1,
+      "step": 2,
+      "baseline": {
+        "duration_ms": 12375.842548000946,
+        "trace_id": "8f0f02b3b1007f962ebe9168a46015db",
+        "chat_calls": 3
+      },
+      "candidate": {
+        "duration_ms": 13409.08108900112,
+        "trace_id": "274702185d1c2730e12d7a29bcd57c36",
+        "chat_calls": 3
+      }
+    }
+  ]
+}
